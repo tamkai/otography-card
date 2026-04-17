@@ -1,0 +1,326 @@
+.app {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: #fff;
+  font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+/* INTRO ページ */
+.introPage {
+  width: calc(100% + 48px); /* .appのpadding 24px×2を打ち消して全幅 */
+  margin: -24px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  overflow: hidden;
+}
+
+.introContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+  padding: 0 24px;
+}
+
+.introTagline {
+  font-size: 17px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+/* 中央揃えページ（DONE） */
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.title {
+  font-size: 80px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  margin: 0;
+  background: linear-gradient(90deg, #f7971e, #ffd200, #4ade80, #60a5fa, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 20px rgba(255, 210, 0, 0.4));
+  animation: titlePulse 4s ease-in-out infinite;
+}
+
+@keyframes titlePulse {
+  0%, 100% { filter: drop-shadow(0 0 16px rgba(255,210,0,0.35)); }
+  50%       { filter: drop-shadow(0 0 32px rgba(96,165,250,0.5)); }
+}
+
+.subtitle {
+  font-size: 16px;
+  color: rgba(255,255,255,0.55);
+  margin: 0;
+  letter-spacing: 3px;
+}
+
+/* 汎用ページ */
+.page {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.heading {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+.sub {
+  font-size: 15px;
+  color: rgba(255,255,255,0.65);
+  margin: 0;
+}
+
+/* ボタン */
+.primaryBtn {
+  padding: 14px 40px;
+  background: linear-gradient(135deg, #f7971e, #ffd200);
+  border: none;
+  border-radius: 12px;
+  color: #1a1a2e;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+  letter-spacing: 1px;
+}
+
+.primaryBtn:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.primaryBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.secondaryBtn {
+  padding: 12px 32px;
+  background: transparent;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 12px;
+  color: rgba(255,255,255,0.8);
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.secondaryBtn:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+/* 12枚グリッド */
+.grid12 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* スロット（並べ替え） */
+.slots {
+  display: flex;
+  gap: 32px;
+}
+
+.slotCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.slotLabel {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.7);
+  text-transform: uppercase;
+}
+
+.slot {
+  width: 260px;
+  height: 156px;
+  border: 2px dashed rgba(255,255,255,0.2);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.slotActive {
+  border-color: #ffd200;
+  background: rgba(255,210,0,0.08);
+  cursor: pointer;
+}
+
+.slotEmpty {
+  font-size: 13px;
+  color: rgba(255,255,255,0.3);
+}
+
+.slotCardWrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.slotCardName {
+  font-size: 13px;
+  color: rgba(255,255,255,0.8);
+}
+
+.removeBtn {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255,100,100,0.8);
+  border: none;
+  color: #fff;
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 手持ちカード（並べ替えページ） */
+.handCards {
+  display: flex;
+  gap: 20px;
+}
+
+.handCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.handCardActive {
+  border-color: #ffd200;
+  background: rgba(255,210,0,0.08);
+}
+
+.handCardName {
+  font-size: 13px;
+  color: rgba(255,255,255,0.8);
+}
+
+/* ストーリーカード */
+.storyCards {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.storyCardCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.cardName {
+  font-size: 16px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.9);
+}
+
+/* 9枚グリッド */
+.grid9 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.nineCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.nineCardClick {
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.nineCardSelected {
+  border-color: #ffd200;
+  background: rgba(255,210,0,0.08);
+}
+
+.cardNameSm {
+  font-size: 12px;
+  color: rgba(255,255,255,0.7);
+}
+
+/* きっかけカード */
+.catalystCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.catalystName {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* CHALLENGE_TIME レイアウト */
+/* 3列グリッド：上段に過去/現在/未来、下段きっかけを col 2〜3 中央に */
+.challengeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  column-gap: 40px;
+  row-gap: 24px;
+  justify-content: center;
+}
+
+.catalystGridItem {
+  grid-column: 2 / 4;
+  display: flex;
+  justify-content: center;
+}
